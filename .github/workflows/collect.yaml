@@ -13,12 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: pnpm/setup@v3
         with:
-          node-version: "lts/*"
-          cache: "npm"
-      - run: npm ci --omit=dev
-      - run: npx playwright install
+          runtime: node@24
+          cache: true
+      - run: pnpm i
+      - run: pnpx playwright install
       - run: node index.js
       - run: |
           git add -A
