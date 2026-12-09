@@ -5,7 +5,7 @@ import fs from "fs";
 const TOKEN = process.env.BLOXD_TOKEN;
 if (!TOKEN) throw new Error("BLOXD_TOKEN が未設定");
 
-const browser = await chromium.launch({ headless: false });
+const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext();
 
 await context.addCookies([
