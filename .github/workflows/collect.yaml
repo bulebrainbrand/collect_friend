@@ -16,7 +16,7 @@ jobs:
           runtime: node@24
           cache: true
       - run: pnpm i
-      - run: pnpx playwright install chromium
+      - run: pnpm exec playwright install chromium
       - run: node index.js
       - run: |
           git add -A
